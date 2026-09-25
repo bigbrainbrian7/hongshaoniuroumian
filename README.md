@@ -7,5 +7,3 @@ Log anomaly detection system inspired by [LogAnomaly](https://doi.org/10.24963/i
 
 Data acquired from [LOGPAI](https://github.com/logpai/loghub/tree/master).  
 Download from there, extract the zips, and place the logs in the data directory
-
-![hongshaoniuroumian](./hongshaoniuroumian.jpeg)
