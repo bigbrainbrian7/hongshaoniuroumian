@@ -1,10 +1,34 @@
+import argparse
+import json
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description="Train the log sequence model.")
+parser.add_argument(
+    "--config",
+    type=Path,
+    default=Path(__file__).resolve().parents[2] / "train.json",
+    help="Path to the training JSON config (default: repository train.json).",
+)
+args = parser.parse_args()
+config_path = args.config.resolve()
+with config_path.open() as config_file:
+    config = json.load(config_file)
+
+input_path = config_path.parent / config["input_file"]
+miner_persistence_path = str(config_path.parent / config["miner_state"])
+checkpoint_path = config_path.parent / config["best_weights"]
+final_model_path = config_path.parent / config["final_weights"]
+if not input_path.is_file():
+    parser.error(f"Input log file does not exist: {input_path}")
+for output_path in (Path(miner_persistence_path), checkpoint_path, final_model_path):
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
 import torch
 import time
 
 from drain3 import TemplateMiner
 from drain3.template_miner_config import TemplateMinerConfig
 from drain3.file_persistence import FilePersistence
-from pathlib import Path
 from torch.utils.data import DataLoader
 import matplotlib.pyplot as plt
 
@@ -34,10 +58,6 @@ PARAMETER_LOSS_WEIGHT = 0.25
 torch.manual_seed(42)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-miner_persistence_path = "../../data/bruh-templateminerstate"
-checkpoint_path = Path("../../data/bruh-best_model.pt")
-final_model_path = Path("../../data/bruh-final_model.pt")
-
 # technically, this can stay in dataset.py, as thats where input and output vectors are vectorized
 # however, keepinig it here for now for debugging
 miner_config = TemplateMinerConfig()
@@ -45,7 +65,7 @@ miner_config.load(str(Path(__file__).with_name("drain3.ini")))
 miner = TemplateMiner(FilePersistence(miner_persistence_path), miner_config)
 drain = Drain(miner, miner_persistence_path, preprocess_bruh, postprocess_bruh)
 
-dataset = drain.build_dataset(get_logs("../../data/bruh.log"))
+dataset = drain.build_dataset(get_logs(str(input_path)))
 templates = drain.get_templates()
 
 # dataset = build_dataset(
