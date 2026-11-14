@@ -1,0 +1,16 @@
+[project]
+name = "hongshaoniuroumian"
+version = "0.1.0"
+description = "Unsupervised anomaly detection for OpenSSH logs with Drain3, BERT and a BiLSTM"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    # Pinned exactly: these determine template matching, embeddings and scores.
+    "drain3==0.9.11",
+    "torch==2.13.0",
+    "transformers==4.57.3",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14"]
+build-backend = "uv_build"

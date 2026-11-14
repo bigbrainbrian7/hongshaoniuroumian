@@ -1,28 +1,9 @@
-[project]
-name = "hongshaoniuroumian"
-version = "0.1.0"
-description = "Unsupervised log anomaly detection with Drain3, BERT and a BiLSTM"
-readme = "README.md"
-requires-python = "==3.12.*"
-dependencies = [
-    # Pinned exactly: these determine template matching, embeddings and scores.
-    "drain3==0.9.11",
-    "torch==2.13.0",
-    "transformers==4.57.3",
-    "matplotlib>=3.11.1",
-    "numpy>=2.5.2",
-]
+# Workspace root: holds no code. The library is packages/hongshaoniuroumian;
+# each app (training, and later streaming, inference) is its own member that depends on it.
 
-[dependency-groups]
-# Local model scorer (deploy/local_scorer.py); used together with the default dependencies.
-local-scorer = ["fastapi[standard]"]
-# EC2 dashboard API and log tailer. Install alone with `uv sync --only-group ec2`: no torch.
-ec2 = ["fastapi[standard]", "requests"]
-# Modal CLI for deploying deploy/modal_service.py.
-modal = ["modal"]
+[tool.uv.workspace]
+members = ["packages/*", "training"]
 
 [tool.uv]
-# The code runs as scripts from src/hongshaoniuroumian, not as an installed package.
-package = false
 # Use uv-managed Python builds rather than pyenv or system interpreters.
 python-preference = "only-managed"

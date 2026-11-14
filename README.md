@@ -24,25 +24,33 @@ On the Loghub 2.0 BGL dataset, Hongshaoniuroumian achieves 91% precision and 93%
 
 ## Usage
 
-The project uses [uv](https://docs.astral.sh/uv/) for Python and dependencies. From the repository root, install Python 3.12 and the locked dependencies into `.venv`:
+The repository is a [uv](https://docs.astral.sh/uv/) workspace:
+
+| Folder | What it is |
+|---|---|
+| [`packages/hongshaoniuroumian/`](packages/hongshaoniuroumian/) | The detector as a Python library. Its [README](packages/hongshaoniuroumian/README.md) documents the interface. |
+| [`training/`](training/) | App that trains a model from [`training/train.json`](training/train.json). |
+| `data/` | Logs, Drain3 state and model weights (not in git). |
+
+From the repository root, install Python 3.12, the locked dependencies and the package into `.venv`:
 
 ```bash
 uv sync
 ```
 
-To train, set your input log and output paths in [`train.json`](train.json), then run:
+To train, set the input log and output paths in [`training/train.json`](training/train.json) (relative to that file), then:
 
 ```bash
-uv run python src/hongshaoniuroumian/train.py --config train.json
+uv run training/train.py
 ```
 
-To run inference, use your saved weights and matching Drain3 state:
+To score logs from Python:
 
-```bash
-uv run python src/hongshaoniuroumian/stream.py \
-  --checkpoint data/bruh-best_model.pt \
-  --miner-state data/bruh-templateminerstate \
-  --output data/stream-results.jsonl < data/input.log
+```python
+import hongshaoniuroumian as hsn
+
+model = hsn.load("training/train.json")   # the same config the model was trained with
+result = model.score(line)                # score one sshd log line
 ```
 
 ## Limitations

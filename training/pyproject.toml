@@ -1,0 +1,13 @@
+[project]
+name = "hongshaoniuroumian-training"
+version = "0.1.0"
+description = "Trains the hongshaoniuroumian model from training/train.json"
+requires-python = "==3.12.*"
+dependencies = ["hongshaoniuroumian"]
+
+[tool.uv]
+# An app, not a library: nothing to build or install.
+package = false
+
+[tool.uv.sources]
+hongshaoniuroumian = { workspace = true }

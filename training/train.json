@@ -1,0 +1,6 @@
+{
+  "input_file": "../data/ssh.log",
+  "miner_state": "../data/ssh-templateminerstate",
+  "best_weights": "../data/ssh-best_model.pt",
+  "final_weights": "../data/ssh-final_model.pt"
+}

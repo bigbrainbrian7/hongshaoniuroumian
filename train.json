@@ -1,6 +1,0 @@
-{
-  "input_file": "data/bruh.log",
-  "miner_state": "data/bruh-templateminerstate",
-  "best_weights": "data/bruh-best_model.pt",
-  "final_weights": "data/bruh-final_model.pt"
-}
