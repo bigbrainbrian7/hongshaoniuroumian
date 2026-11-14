@@ -24,19 +24,22 @@ On the Loghub 2.0 BGL dataset, Hongshaoniuroumian achieves 91% precision and 93%
 
 ## Usage
 
-To train, set your input log and output paths in [`train.json`](train.json), then run from repository root:
+The project uses [uv](https://docs.astral.sh/uv/) for Python and dependencies. From the repository root, install Python 3.12 and the locked dependencies into `.venv`:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python src/hongshaoniuroumian/train.py --config train.json
+uv sync
+```
+
+To train, set your input log and output paths in [`train.json`](train.json), then run:
+
+```bash
+uv run python src/hongshaoniuroumian/train.py --config train.json
 ```
 
 To run inference, use your saved weights and matching Drain3 state:
 
 ```bash
-python src/hongshaoniuroumian/stream.py \
+uv run python src/hongshaoniuroumian/stream.py \
   --checkpoint data/bruh-best_model.pt \
   --miner-state data/bruh-templateminerstate \
   --output data/stream-results.jsonl < data/input.log
